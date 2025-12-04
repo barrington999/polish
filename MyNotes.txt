@@ -1,0 +1,110 @@
+vscode ➜ /workspaces/polish (main) $ rails new polish
+...
+
+vscode ➜ /workspaces/polish (main) $ bin/rails generate model dictionary english:string polish:string
+      invoke  active_record
+      create    db/migrate/20251202133441_create_dictionaries.rb
+      create    app/models/dictionary.rb
+      invoke    test_unit
+      create      test/models/dictionary_test.rb
+      create      test/fixtures/dictionaries.yml
+vscode ➜ /workspaces/polish (main) $ 
+
+vscode ➜ /workspaces/polish (main) $ bin/rails db:migrate
+== 20251202133441 CreateDictionaries: migrating ===============================
+-- create_table(:dictionaries)
+   -> 0.0087s
+== 20251202133441 CreateDictionaries: migrated (0.0089s) ======================
+
+
+
+
+
+vscode ➜ /workspaces/polish (main) $ 
+
+vscode ➜ /workspaces/polish (main) $ rails console
+Loading development environment (Rails 8.0.4)
+polish(dev)> Dictionary.column_names
+=> ["id", "english", "polish", "created_at", "updated_at"]
+polish(dev)> 
+
+
+
+## create the routes
+# Add the following line to /workspaces/polish/config/routes.rb
+
+  resources :polish
+
+
+## Create the controller to handle the routing requests
+vscode ➜ /workspaces/polish (main) $ bin/rails generate controller Polish index --skip-routes
+      create  app/controllers/polish_controller.rb
+      invoke  erb
+      create    app/views/polish
+      create    app/views/polish/index.html.erb
+      invoke  test_unit
+      create    test/controllers/polish_controller_test.rb
+      invoke  helper
+      create    app/helpers/polish_helper.rb
+      invoke    test_unit
+vscode ➜ /workspaces/polish (main) $ 
+
+Add the following to the controller /workspaces/polish/app/controllers/polish_controller.rb
+
+class PolishController < ApplicationController
+  def index
+      @dictionary_words = Dictionary.all
+  end
+end
+
+Add the following to view /workspaces/polish/app/views/polish/index.html.erb
+
+
+<h1>English-Polish words</h1>
+
+<div id="dictionary">
+  <% @dictionary_words.each do |word| %>
+    <div>
+      <%= word.english %>
+      <%= word.polish %>
+    </div>
+  <% end %>
+</div>
+
+
+Now with the following URL http://localhost:3000/polish 
+
+English-Polish words
+Hi Cz
+Hi Czesc
+Goodbye Do widzenia
+
+
+Which is reading the following from the database:
+
+polish(dev)> Dictionary.all
+  Dictionary Load (0.9ms)  SELECT "dictionaries".* FROM "dictionaries" /* loading for pp */ LIMIT 11 /*application='Polish'*/
+=> 
+[#<Dictionary:0x00007cd64a098218
+  id: 1,
+  english: "Hi",
+  polish: "Cz",
+  created_at: "2025-12-02 13:45:25.077974000 +0000",
+  updated_at: "2025-12-02 13:45:25.077974000 +0000">,
+ #<Dictionary:0x00007cd64a0980d8
+  id: 2,
+  english: "Hi",
+  polish: "Czesc",
+  created_at: "2025-12-02 13:47:09.469228000 +0000",
+  updated_at: "2025-12-02 13:47:09.469228000 +0000">,
+ #<Dictionary:0x00007cd64a097f98
+  id: 3,
+  english: "Goodbye",
+  polish: "Do widzenia",
+  created_at: "2025-12-03 14:01:24.256267000 +0000",
+  updated_at: "2025-12-03 14:01:24.256267000 +0000">]
+polish(dev)> 
+
+
+
+

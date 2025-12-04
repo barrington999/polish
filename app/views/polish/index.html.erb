@@ -1,0 +1,18 @@
+
+<h1>English-Polish words</h1>
+
+<div id="dictionary">
+  <% @dictionary_words.each do |word| %>
+    <div>
+      <%= word.english %>
+      <%= word.polish %>
+    </div>
+  <% end %>
+</div>
+
+<div id="dictionary word">
+    <div>
+      <%= @dictionary_word.english %>
+      <%= @dictionary_word.polish %>
+    </div>
+</div>
