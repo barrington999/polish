@@ -15,8 +15,15 @@
 
 <div id="dictionary word">
     <div>
-    What is the Polish word for "<%= @dictionary_word.english %>"
-      <%= @dictionary_word.polish %>
+    What is the Polish word for "<%= $dictionary_word.english %>"
+      <%= $dictionary_word.polish %>
     </div>
 </div>
+
+
+<%= form_with local: true, data: { turbo: false } do |form| %>
+  <%= form.label :answer, "Polish:" %>
+  <%= form.text_field :answer2 %>
+  <%= form.submit "Answer" %>
+<% end %>
 
